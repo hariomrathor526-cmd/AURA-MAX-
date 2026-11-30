@@ -32,7 +32,7 @@ export default async function handler(req) {
       if (rawPath.startsWith('http://') || rawPath.startsWith('https://')) {
         realUrl = rawPath + url.search;
       } else {
-        const baseCdn = 'https://bunny-cdn-qbg-s7.testwave.cc';
+        const baseCdn = 'https://qbg-s1.de5.net';
         realUrl = baseCdn + (rawPath.startsWith('/') ? '' : '/') + rawPath + url.search;
       }
 
