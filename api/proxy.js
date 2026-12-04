@@ -24,9 +24,9 @@ export default async function handler(req) {
   }
 
   // 1.5 Handle Proxying External Media / Bunny CDN Requests
-  if (url.pathname.startsWith('/__proxy_cdn/')) {
+  if (url.pathname.startsWith('/__media_proxy__/')) {
     try {
-      const rawPath = decodeURIComponent(url.pathname.replace('/__proxy_cdn/', ''));
+      const rawPath = decodeURIComponent(url.pathname.replace('/__media_proxy__/', ''));
       
       let realUrl;
       if (rawPath.startsWith('http://') || rawPath.startsWith('https://')) {
@@ -392,7 +392,7 @@ export default async function handler(req) {
           function proxyUrlIfNeeded(inputUrl) {
             if (typeof inputUrl === 'string') {
               if (inputUrl.includes('testwave.cc') || inputUrl.includes('bunny-cdn') || inputUrl.includes('.docx')) {
-                return myDomain + '/__proxy_cdn/' + encodeURIComponent(inputUrl);
+                return myDomain + '/__media_proxy__/' + encodeURIComponent(inputUrl);
               }
               if (inputUrl.includes('vidcloud.eu.org')) {
                 return inputUrl.replace('https://vidcloud.eu.org', myDomain);
